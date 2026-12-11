@@ -1,0 +1,241 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAIF MANGA | Fashion</title>
+
+<style>
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{font-family:Arial,sans-serif;background:#f5f1e9;color:#171717}
+
+header{background:#171717;color:#f5f1e9;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+
+nav{display:flex;gap:20px;align-items:center}
+
+nav a{color:#f5f1e9;text-decoration:none;font-size:13px}
+
+button{cursor:pointer;border:0;padding:10px 15px;background:#d9cbb5;color:#171717}
+
+.hero{min-height:470px;background:linear-gradient(90deg,#171717dd,#17171755),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400') center/cover;display:flex;align-items:center;padding:50px 8%;color:white}
+
+.hero-content{max-width:480px}
+
+.hero h1{font-size:48px;letter-spacing:3px;margin-bottom:15px}
+
+.hero p{line-height:1.8;margin-bottom:25px}
+
+.hero a{display:inline-block;background:#e8ddcc;color:#171717;padding:14px 25px;text-decoration:none;font-weight:bold}
+
+section{padding:55px 6%}
+
+.heading{text-align:center;margin-bottom:30px}
+
+.heading h2{font-size:27px;margin-bottom:10px}
+
+.categories,.products{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+.category{background:#ded3c2;padding:35px 10px;text-align:center;font-size:18px;font-weight:bold}
+
+.product{background:white;padding-bottom:15px}
+
+.product img{width:100%;height:260px;object-fit:cover}
+
+.product h3,.product p{margin:12px}
+
+.product button{margin:0 12px}
+
+footer{background:#171717;color:#eee;text-align:center;padding:30px;line-height:2}
+
+@media(max-width:600px){
+
+nav{gap:10px}nav a{font-size:11px}
+
+.hero{min-height:390px}.hero h1{font-size:36px}
+
+.categories,.products{grid-template-columns:repeat(2,1fr)}
+
+.product img{height:190px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">SAIF MANGA</div>
+
+<nav>
+
+<a href="#home" id="homeLink">الرئيسية</a>
+
+<a href="#categories" id="catLink">الأقسام</a>
+
+<a href="#products" id="shopLink">تسوقي</a>
+
+<button onclick="toggleLanguage()" id="langBtn">English</button>
+
+</nav>
+
+</header>
+
+<div class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>SAIF MANGA</h1>
+
+<p id="heroText">اكتشفي عالم الأناقة. اختاري إطلالتك المميزة من أحدث تشكيلات الأزياء النسائية.</p>
+
+<a href="#products" id="heroBtn">اكتشفي التشكيلة</a>
+
+</div>
+
+</div>
+
+<section id="categories">
+
+<div class="heading"><h2 id="catTitle">تسوقي حسب القسم</h2></div>
+
+<div class="categories">
+
+<div class="category" id="c1">ملابس</div>
+
+<div class="category" id="c2">شنط</div>
+
+<div class="category" id="c3">إكسسوارات</div>
+
+</div>
+
+</section>
+
+<section id="products">
+
+<div class="heading">
+
+<h2 id="productsTitle">أحدث التشكيلات</h2>
+
+<p id="productsSub">اختياراتنا المميزة</p>
+
+</div>
+
+<div class="products">
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=600" alt="Fashion">
+
+<h3 id="p1">إطلالة أنيقة</h3><p>New Collection</p>
+
+<button onclick="order()">اطلبي الآن</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
+
+<h3 id="p2">ستايل يومي</h3><p>New Collection</p>
+
+<button onclick="order()">اطلبي الآن</button>
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600" alt="Fashion">
+
+<h3 id="p3">أناقة عصرية</h3><p>New Collection</p>
+
+<button onclick="order()">اطلبي الآن</button>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<strong>SAIF MANGA</strong>
+
+<p id="footerText">الأناقة تبدأ من هنا.</p>
+
+<p>© 2026 SAIF MANGA. All rights reserved.</p>
+
+</footer>
+
+<script>
+
+let english=false;
+
+function toggleLanguage(){
+
+english=!english;
+
+document.documentElement.lang=english?'en':'ar';
+
+document.documentElement.dir=english?'ltr':'rtl';
+
+document.getElementById('langBtn').textContent=english?'العربية':'English';
+
+document.getElementById('homeLink').textContent=english?'Home':'الرئيسية';
+
+document.getElementById('catLink').textContent=english?'Categories':'الأقسام';
+
+document.getElementById('shopLink').textContent=english?'Shop':'تسوقي';
+
+document.getElementById('heroText').textContent=english?'Discover your style with our latest women’s fashion collection.':'اكتشفي عالم الأناقة. اختاري إطلالتك المميزة من أحدث تشكيلات الأزياء النسائية.';
+
+document.getElementById('heroBtn').textContent=english?'Explore Collection':'اكتشفي التشكيلة';
+
+document.getElementById('catTitle').textContent=english?'Shop by Category':'تسوقي حسب القسم';
+
+document.getElementById('c1').textContent=english?'Clothing':'ملابس';
+
+document.getElementById('c2').textContent=english?'Bags':'شنط';
+
+document.getElementById('c3').textContent=english?'Accessories':'إكسسوارات';
+
+document.getElementById('productsTitle').textContent=english?'New Collection':'أحدث التشكيلات';
+
+document.getElementById('productsSub').textContent=english?'Our selected pieces':'اختياراتنا المميزة';
+
+document.getElementById('p1').textContent=english?'Elegant Look':'إطلالة أنيقة';
+
+document.getElementById('p2').textContent=english?'Daily Style':'ستايل يومي';
+
+document.getElementById('p3').textContent=english?'Modern Elegance':'أناقة عصرية';
+
+document.querySelectorAll('.product button').forEach(b=>b.textContent=english?'Order Now':'اطلبي الآن');
+
+document.getElementById('footerText').textContent=english?'Elegance starts here.':'الأناقة تبدأ من هنا.';
+
+}
+
+function order(){
+
+alert(english?'Contact details will be added soon.':'هنضيف رقم واتساب الطلبات قريباً.');
+
+}
+
+</script>
+
+</body>
+
+</html>
